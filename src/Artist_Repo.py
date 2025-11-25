@@ -23,3 +23,24 @@ def adds_artist(id, name):
     artists.size += 1
 
     print("artist added")
+
+def dels_artist(id):
+    if id >= 100 or id < 0:
+        print("invalid artist id")
+        return
+    
+    index = artists.sparse[id]
+    if index == -1 or index >= artists.size:
+        print("artist not found")
+        return
+    
+    last_index = artists.size - 1
+    last_artist = artists.dense[last_index]
+
+    artists.dense[index] = last_artist
+    artists.sparse[last_artist.get_id()] = index
+
+    artists.dense[last_index] = None
+    artists.sparse[id] = -1
+    artists.size -= 1
+    
