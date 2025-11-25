@@ -43,4 +43,23 @@ def dels_artist(id):
     artists.dense[last_index] = None
     artists.sparse[id] = -1
     artists.size -= 1
+
+def finds_artist(id):
+    if id >= 100 or id < 0:
+        print("invalid artist id")
+        return
     
+    index = artists.sparse[id]
+    if index == -1 or index >= artists.size:
+        print("artist not found")
+        return
+    return artists.dense[index]
+
+def prints_artists():
+    if artists.size == 0:
+        print("No artists available")
+        return
+    
+    for i in range(artists.size):
+        artist = artists.dense[i]
+        print(f"id: {artist.get_id()}, name: {artist.get_name()}")
