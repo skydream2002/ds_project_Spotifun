@@ -63,3 +63,14 @@ def prints_artists():
     for i in range(artists.size):
         artist = artists.dense[i]
         print(f"id: {artist.get_id()}, name: {artist.get_name()}")
+
+def cls_information():
+    for i in range(100):
+        artists.sparse[i] = -1
+    
+    for i in range(100):
+        artists.dense[i] = None
+    
+    artists.size = 0
+
+    print("all information cleared")
