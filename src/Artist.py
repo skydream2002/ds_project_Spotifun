@@ -7,7 +7,7 @@ class Artist:
         self.__songs = HashMap()
 
     def add_song(self, song):
-        self.__songs.insert(song.get_name().lower(), song)
+        self.__songs.insert(song.get_id(), song)
 
     def get_song(self, id):
         return self.__songs.get(id)
