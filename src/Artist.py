@@ -9,8 +9,8 @@ class Artist:
     def add_song(self, song):
         self.__songs.insert(song.get_name().lower(), song)
 
-    def get_song(self, name):
-        return self.__songs.get(name.lower())
+    def get_song(self, id):
+        return self.__songs.get(id)
     
     def get_id(self):
         return self.__id

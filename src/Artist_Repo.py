@@ -1,6 +1,8 @@
 from Data_Structures import SparseSet
 import Artist
+from Data_Structures import HashMap
 artists = SparseSet(100)
+artists_map = HashMap()
 
 def adds_artist(id, name):
     if id >= 100:
@@ -21,6 +23,8 @@ def adds_artist(id, name):
     artists.dense[index] = new_artist
     artists.sparse[id] = index
     artists.size += 1
+
+    artists_map.insert(name.lower(), new_artist)
 
     print("artist added")
 
