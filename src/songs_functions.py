@@ -1,6 +1,7 @@
 import Artist_Repo
 from Data_Structures import HashMap
 import Song
+from rating import add_rating
 
 artists = Artist_Repo.artists_map
 
@@ -12,6 +13,7 @@ def addms_song(name, artist_name, year, rating, content):
     song = Song(new_id, name, artist_name, year, rating, content)
     all_songs_by_id.insert(new_id, song)
     all_songs_by_name.insert(name.lower(), song)
+    add_rating(song)
 
     music_artist = artists.get(new_id)
     music_artist.add_song(song)
