@@ -101,3 +101,51 @@ class Stack:
 
     def is_empty(self):
         return self.top is None
+    
+class RatingNode:
+    def __init__(self, rating, song):
+        self.rating = rating
+        self.song = song
+
+class MinHeap:
+    def __init__(self):
+        self.data = []
+
+    def insert(self, node):
+        self.data.append(node)
+        self._bubble_up(len(self.data) - 1)
+
+    def _bubble_up(self, index):
+        parent = (index - 1) // 2
+        while index > 0 and self.data[index].rating < self.data[parent].rating:
+            self.data[index], self.data[parent] = self.data[parent], self.data[index]
+            index = parent
+            parent = (index - 1) // 2
+
+    def get_min(self):
+        if not self.data:
+            return None
+        return self.data[0]  
+    
+class MaxHeap:
+    def __init__(self):
+        self.data = []
+
+    def insert(self, node):
+        self.data.append(node)
+        self._bubble_up(len(self.data) - 1)
+
+    def _bubble_up(self, index):
+        parent = (index - 1) // 2
+        while index > 0 and self.data[index].rating > self.data[parent].rating:
+            self.data[index], self.data[parent] = self.data[parent], self.data[index]
+            index = parent
+            parent = (index - 1) // 2
+
+    def get_max(self):
+        if not self.data:
+            return None
+        return self.data[0] 
+
+
+
