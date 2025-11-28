@@ -47,6 +47,7 @@ def dels_artist(id):
     artists.dense[last_index] = None
     artists.sparse[id] = -1
     artists.size -= 1
+    print("artist deleted.")
 
 def finds_artist(id):
     if id >= 100 or id < 0:

@@ -7,6 +7,7 @@ playlists = HashMap()
 def addp_playlist(playlist_id, playlist_name):
     new_playlist = Playlist(playlist_id, playlist_name)
     playlists.insert(playlist_id, new_playlist)
+    print("playlist created.")
 
 def addmp_music(music_id, playlist_id):
     playlist = playlists.get(playlist_id)
@@ -16,9 +17,14 @@ def addmp_music(music_id, playlist_id):
     
     music = sf.all_songs_by_id.get(music_id)
     playlist.add_song(music)
+    print("music added to playlist")
 
 def searchp_playlist(playlist_id):
-    return playlists.get(playlist_id)
+    playlist = playlists.get(playlist_id)
+    if not playlist:
+        print("Playlist not found")
+        return
+    return playlist
 
 def searchmp_music(playlist_id, music_id):
     playlist = playlists.get(playlist_id)

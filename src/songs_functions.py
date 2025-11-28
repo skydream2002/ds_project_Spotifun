@@ -17,6 +17,7 @@ def addms_song(name, artist_name, year, rating, content):
 
     music_artist = artists.get(new_id)
     music_artist.add_song(song)
+    print("song added.")
 
 def findms_song(music_name):
     return all_songs_by_name.get(music_name)
