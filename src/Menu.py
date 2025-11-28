@@ -23,7 +23,8 @@ def main_menu():
 
         elif command == "finds":
             result = art.finds_artist(*args)
-            print(result.to_string())
+            if result is not None:
+                print(result.to_string())
 
         elif command == "prints":
             art.prints_artists(*args)

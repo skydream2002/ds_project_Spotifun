@@ -4,6 +4,7 @@ import songs_functions as sf
 history = Stack()
 
 def playm(artist_id, music_id):
+    music_id = int(music_id)
     music = sf.all_songs_by_id.get(music_id)
     if not music:
         print("Music not found")

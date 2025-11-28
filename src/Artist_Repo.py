@@ -5,6 +5,7 @@ artists = SparseSet(100)
 artists_map = HashMap()
 
 def adds_artist(id, name):
+    id = int(id)
     if id >= 100:
         print("invalid artist id")
         return
@@ -17,7 +18,7 @@ def adds_artist(id, name):
         print("100 Artists exists.")
         return
 
-    new_artist = Artist(id, name)
+    new_artist = Artist.Artist(id, name)
 
     index = artists.size
     artists.dense[index] = new_artist
@@ -29,6 +30,7 @@ def adds_artist(id, name):
     print("artist added")
 
 def dels_artist(id):
+    id = int(id)
     if id >= 100 or id < 0:
         print("invalid artist id")
         return
@@ -50,6 +52,7 @@ def dels_artist(id):
     print("artist deleted.")
 
 def finds_artist(id):
+    id = int(id)
     if id >= 100 or id < 0:
         print("invalid artist id")
         return

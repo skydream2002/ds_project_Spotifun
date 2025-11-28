@@ -5,11 +5,15 @@ import songs_functions as sf
 playlists = HashMap()
 
 def addp_playlist(playlist_id, playlist_name):
+    playlist_id = int(playlist_id)
     new_playlist = Playlist(playlist_id, playlist_name)
     playlists.insert(playlist_id, new_playlist)
     print("playlist created.")
 
 def addmp_music(music_id, playlist_id):
+    playlist_id = int(playlist_id)
+    music_id = int(music_id)
+
     playlist = playlists.get(playlist_id)
     if not playlist:
         print("Playlist not found")
@@ -20,6 +24,8 @@ def addmp_music(music_id, playlist_id):
     print("music added to playlist")
 
 def searchp_playlist(playlist_id):
+    playlist_id = int(playlist_id)
+
     playlist = playlists.get(playlist_id)
     if not playlist:
         print("Playlist not found")
@@ -27,6 +33,9 @@ def searchp_playlist(playlist_id):
     return playlist
 
 def searchmp_music(playlist_id, music_id):
+    playlist_id = int(playlist_id)
+    music_id = int(music_id)
+
     playlist = playlists.get(playlist_id)
     if not playlist:
         print("Playlist not found")
@@ -41,6 +50,9 @@ def searchmp_music(playlist_id, music_id):
     return music
 
 def delmp_music (playlist_id, music_id):
+    playlist_id = int(playlist_id)
+    music_id = int(music_id)
+
     playlist = playlists.get(playlist_id)
     if not playlist:
         print("Playlist not found")
@@ -55,6 +67,8 @@ def delmp_music (playlist_id, music_id):
     print("music deleted")
 
 def showp(playlist_id):
+    playlist_id = int(playlist_id)
+
     playlist = playlists.get(playlist_id)
     if not playlist:
         print("Playlist not found")

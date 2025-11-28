@@ -24,6 +24,9 @@ def findms_song(music_name):
 
 
 def searchw(artist_id, music_id, word):
+    artist_id = int(artist_id)
+    music_id = int(music_id)
+
     artist = Artist_Repo.finds_artist(artist_id)
     song = artist.get_song(music_id)
     if artist is None:
@@ -52,6 +55,9 @@ def searchw(artist_id, music_id, word):
 
 
 def countw(artist_id, music_id, word):
+    artist_id = int(artist_id)
+    music_id = int(music_id)
+    
     artist = Artist_Repo.finds_artist(artist_id)
     music = artist.get_song(music_id)
     if artist is None:
