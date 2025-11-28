@@ -10,6 +10,10 @@ def addp_playlist(playlist_id, playlist_name):
 
 def addmp_music(music_id, playlist_id):
     playlist = playlists.get(playlist_id)
+    if not playlist:
+        print("Playlist not found")
+        return
+    
     music = sf.all_songs_by_id.get(music_id)
     playlist.add_song(music)
 
@@ -18,18 +22,54 @@ def searchp_playlist(playlist_id):
 
 def searchmp_music(playlist_id, music_id):
     playlist = playlists.get(playlist_id)
+    if not playlist:
+        print("Playlist not found")
+        return
+    
     songs = playlist.get_songs()
+    if not songs:
+        print("No songs in this playlist")
+        return
+    
     music = songs.get(music_id)
     return music
 
 def delmp_music (playlist_id, music_id):
     playlist = playlists.get(playlist_id)
+    if not playlist:
+        print("Playlist not found")
+        return
+    
     songs = playlist.get_songs()
+    if not songs:
+        print("No songs in this playlist")
+        return
+    
     songs.insert(music_id, None)
     print("music deleted")
 
-# def showp(playlist_id):
-#     playlist = playlists.get(playlist_id)
-#     songs = playlist.get_songs()
+def showp(playlist_id):
+    playlist = playlists.get(playlist_id)
+    if not playlist:
+        print("Playlist not found")
+        return
+
+    songs_map = playlist.get_songs()
+    if not songs_map:
+        print("No songs in this playlist")
+        return
+
+    songs_list = []
+    for bucket in songs_map.bucket:
+        node = bucket
+        while node:
+            if node.value is not None:
+                songs_list.append(node.value)
+            node = node.next
+
+    songs_list.sort(key=lambda s: s.get_year())
+
+    for song in songs_list:
+        print(f"\n{song.id} - {song.name} ({song.year})")
 
 
