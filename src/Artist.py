@@ -18,4 +18,13 @@ class Artist:
         return self.__name
     def get_songs(self):
         return self.__songs
+    
+    def to_string(self):
+        print(f"id : {self.__id} -- name : {self.__name}\nsongs :", end=" ")
+        for bucket in self.__songs.bucket:
+            node = bucket
+            while node:
+                if node.value is not None:
+                    print(node.get_name(), end=" ")
+                node = node.next
 

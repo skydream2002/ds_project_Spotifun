@@ -16,3 +16,6 @@ class Song:
         return self.__rating
     def get_content(self):
         return self.__content
+    
+    def to_string(self):
+        print(f"id : {self.__id} -- name : {self.__name} -- year : {self.__year} -- rating : {self.__rating} -- content : {self.__content}")

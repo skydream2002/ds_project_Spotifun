@@ -17,3 +17,6 @@ class Playlist:
         return self.__name
     def get_songs(self):
         return self.__songs
+    
+    def to_string(self):
+        print(f"id : {self.__id} -- name : {self.__name}")
