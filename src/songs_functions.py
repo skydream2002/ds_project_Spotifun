@@ -10,17 +10,24 @@ all_songs_by_name = HashMap()
 
 def addms_song(name, artist_name, year, rating, content):
     new_id = all_songs_by_id.size() + 1
-    song = Song(new_id, name, artist_name, year, rating, content)
+    song = Song.Song(new_id, name, artist_name, year, rating, content)
     all_songs_by_id.insert(new_id, song)
     all_songs_by_name.insert(name.lower(), song)
     add_rating(song)
 
-    music_artist = artists.get(new_id)
-    music_artist.add_song(song)
-    print("song added.")
+    music_artist = artists.get(artist_name)
+    if music_artist is not None:
+        music_artist.add_song(song)
+        print("song added.")
+    else:
+        print("atrist not found")
+
 
 def findms_song(music_name):
     return all_songs_by_name.get(music_name)
+
+# def delms(artist_id, music_id):
+
 
 
 def searchw(artist_id, music_id, word):
@@ -28,28 +35,30 @@ def searchw(artist_id, music_id, word):
     music_id = int(music_id)
 
     artist = Artist_Repo.finds_artist(artist_id)
-    song = artist.get_song(music_id)
     if artist is None:
         print("artist not found")
         return
 
+    song = artist.get_song(music_id)
     if song is None:
         print("song not found")
         return
 
-    words = song.content.lower().split()
+    full_text = song.get_content()
+
     target = word.lower()
+    text_lower = full_text.lower()
 
-    positions = []
+    start = text_lower.find(target)
 
-    for i, w in enumerate(words):
-        if w == target:
-            positions.append(i) 
-
-    if not positions:
+    if start == -1:
         print("word not found")
         return
-    return positions
+
+    end = start + len(target) - 1
+
+    return (start, end)
+
 
 
 
@@ -59,19 +68,24 @@ def countw(artist_id, music_id, word):
     music_id = int(music_id)
     
     artist = Artist_Repo.finds_artist(artist_id)
-    music = artist.get_song(music_id)
     if artist is None:
         print("artist not found")
         return
 
+    music = artist.get_song(music_id)
     if music is None:
         print("song not found")
         return
 
-    words = music.content.lower().split()
+    words = music.get_content()
     count = 0
-    for i in words:
-        if i == word.lower():
+
+    word = word.lower()
+
+    for w in words:
+        if word in w.lower():
             count += 1
+
     return count
+
 
