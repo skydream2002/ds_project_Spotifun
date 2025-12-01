@@ -66,7 +66,7 @@ def searchw(artist_id, music_id, word):
 def countw(artist_id, music_id, word):
     artist_id = int(artist_id)
     music_id = int(music_id)
-    
+
     artist = Artist_Repo.finds_artist(artist_id)
     if artist is None:
         print("artist not found")
@@ -77,15 +77,21 @@ def countw(artist_id, music_id, word):
         print("song not found")
         return
 
-    words = music.get_content()
-    count = 0
-
+    text = music.get_content().lower()
     word = word.lower()
 
-    for w in words:
-        if word in w.lower():
-            count += 1
+    count = 0
+    start = 0
+
+    while True:
+        pos = text.find(word, start)
+        if pos == -1:
+            break
+
+        count += 1
+        start = pos + 1 
 
     return count
+
 
 
