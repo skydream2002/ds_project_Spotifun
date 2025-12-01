@@ -13,6 +13,23 @@ def main_menu():
             continue
 
         command = parts[0]
+
+        if command == "addms":
+            music_name = parts[1]
+
+            artist_name = input().strip()
+            year = int(input().strip())
+            rating = int(input().strip())
+
+            lyrics_text = ""
+            while True:
+                line = input().rstrip("\n")
+                if line == "$end":
+                    break
+                lyrics_text += line + " " 
+
+            sf.addms_song(music_name, artist_name, year, rating, lyrics_text)
+            continue
         args = parts[1:]
 
         if command == "adds":
@@ -25,6 +42,8 @@ def main_menu():
             result = art.finds_artist(*args)
             if result is not None:
                 print(result.to_string())
+            else:
+                print("artist not exists")
 
         elif command == "prints":
             art.prints_artists(*args)
@@ -34,48 +53,48 @@ def main_menu():
 
         elif command == "findms":
             music = sf.findms_song(*args)
-            print(music.to_string())
-
-        elif command == "addms":
-            sf.addms_song(*args)
+            if music is not None:
+                print(music.to_string())
+            else :
+                print("music not found.")
 
         # elif command == "delms":
         #     sf.()
 
         elif command == "searchw":
-            position = sf.searchw()
+            position = sf.searchw(*args)
             if position is not None:
                 print(position)
 
         elif command == "countw":
-            count = sf.countw()
+            count = sf.countw(*args)
             if count is not None:
                 print(f"count : {count}")
 
         elif command == "addp":
-            pl.addp_playlist()
+            pl.addp_playlist(*args)
 
         elif command == "addms":
-            pl.addmp_music()
+            pl.addmp_music(*args)
 
         elif command == "searchp":
-            playlist = pl.searchp_playlist()
+            playlist = pl.searchp_playlist(*args)
             if playlist is not None:
                 print(playlist.to_string())
 
         elif command == "searchmp":
-            music = pl.searchmp_music()
+            music = pl.searchmp_music(*args)
             if music is not None:
                 print(music.to_string())
 
         elif command == "delmp":
-            pl.delmp_music()
+            pl.delmp_music(*args)
 
         elif command == "showp":
-            pl.showp()
+            pl.showp(*args)
 
         elif command == "playm":
-            bh.playm()
+            bh.playm(*args)
 
         elif command == "undo_playm":
             bh.undo_playm()

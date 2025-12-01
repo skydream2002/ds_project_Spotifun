@@ -4,7 +4,7 @@ min_heap = ds.MinHeap()
 max_heap = ds.MaxHeap()
 
 def add_rating(song):
-    node = ds.RatingNode(song.rating, song)
+    node = ds.RatingNode(song.get_rating(), song)
     min_heap.insert(node)
     max_heap.insert(node)
 
