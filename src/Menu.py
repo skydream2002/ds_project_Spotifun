@@ -58,8 +58,8 @@ def main_menu():
             else :
                 print("music not found.")
 
-        # elif command == "delms":
-        #     sf.()
+        elif command == "delms":
+            sf.delms(*args)
 
         elif command == "searchw":
             position = sf.searchw(*args)

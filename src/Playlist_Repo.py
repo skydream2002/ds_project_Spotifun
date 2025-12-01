@@ -89,6 +89,10 @@ def showp(playlist_id):
 
     songs_list.sort(key=lambda s: s.get_year())
 
+    if not songs_list:
+        print("playlist is empty.")
+        return
+
     for song in songs_list:
         print(f"song id:{song.get_id()} - song name:{song.get_name()} song year: ({song.get_year()})\n")
 

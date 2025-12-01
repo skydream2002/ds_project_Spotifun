@@ -26,8 +26,72 @@ def addms_song(name, artist_name, year, rating, content):
 def findms_song(music_name):
     return all_songs_by_name.get(music_name)
 
-# def delms(artist_id, music_id):
+def delms(artist_id, music_id):
+    artist_id = int(artist_id)
+    music_id = int(music_id)
 
+    artist = Artist_Repo.finds_artist(artist_id)
+    if artist is None:
+        return
+
+    song = artist.get_song(music_id)
+    if song is None:
+        print("song not found")
+        return
+
+    # Remove from artist's song list
+    songs_map = artist.get_songs()
+    if songs_map:
+        songs_map.delete(music_id)
+
+    # Remove from global song maps
+    all_songs_by_id.delete(music_id)
+    try:
+        all_songs_by_name.delete(song.get_name().lower())
+    except Exception:
+        pass
+
+    # Remove from all playlists
+    try:
+        import Playlist_Repo as pl
+        for bucket in pl.playlists.bucket:
+            node = bucket
+            while node:
+                playlist = node.value
+                if playlist is not None:
+                    p_songs = playlist.get_songs()
+                    if p_songs:
+                        p_songs.delete(music_id)
+                node = node.next
+    except Exception:
+        pass
+
+    # Remove from broadcast history (rebuild stack without the song)
+    try:
+        import Broadcast_history as bh
+        history = bh.history
+        temp = []
+        while not history.is_empty():
+            m = history.pop()
+            if m is None:
+                continue
+            if m.get_id() != music_id:
+                temp.append(m)
+
+        for m in reversed(temp):
+            history.push(m)
+    except Exception:
+        pass
+
+    # Remove from rating heaps
+    try:
+        import Rating as R
+        R.min_heap.data = [n for n in R.min_heap.data if not (n.song and n.song.get_id() == music_id)]
+        R.max_heap.data = [n for n in R.max_heap.data if not (n.song and n.song.get_id() == music_id)]
+    except Exception:
+        pass
+
+    print("song deleted.")
 
 
 def searchw(artist_id, music_id, word):
