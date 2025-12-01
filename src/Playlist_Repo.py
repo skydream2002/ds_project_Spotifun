@@ -6,7 +6,7 @@ playlists = HashMap()
 
 def addp_playlist(playlist_id, playlist_name):
     playlist_id = int(playlist_id)
-    new_playlist = Playlist(playlist_id, playlist_name)
+    new_playlist = Playlist.Playlist(playlist_id, playlist_name)
     playlists.insert(playlist_id, new_playlist)
     print("playlist created.")
 
@@ -20,6 +20,9 @@ def addmp_music(music_id, playlist_id):
         return
     
     music = sf.all_songs_by_id.get(music_id)
+    if not music:
+        print("music with this id not found")
+        return
     playlist.add_song(music)
     print("music added to playlist")
 
@@ -28,8 +31,7 @@ def searchp_playlist(playlist_id):
 
     playlist = playlists.get(playlist_id)
     if not playlist:
-        print("Playlist not found")
-        return
+        return None
     return playlist
 
 def searchmp_music(playlist_id, music_id):
@@ -38,13 +40,11 @@ def searchmp_music(playlist_id, music_id):
 
     playlist = playlists.get(playlist_id)
     if not playlist:
-        print("Playlist not found")
-        return
+        return None
     
     songs = playlist.get_songs()
     if not songs:
-        print("No songs in this playlist")
-        return
+        return None
     
     music = songs.get(music_id)
     return music
@@ -90,6 +90,6 @@ def showp(playlist_id):
     songs_list.sort(key=lambda s: s.get_year())
 
     for song in songs_list:
-        print(f"\n{song.id} - {song.name} ({song.year})")
+        print(f"song id:{song.get_id()} - song name:{song.get_name()} song year: ({song.get_year()})\n")
 
 

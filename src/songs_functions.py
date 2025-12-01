@@ -1,7 +1,7 @@
 import Artist_Repo
 from Data_Structures import HashMap
 import Song
-from rating import add_rating
+from Rating import add_rating
 
 artists = Artist_Repo.artists_map
 

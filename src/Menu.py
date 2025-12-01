@@ -2,7 +2,7 @@ import Artist_Repo as art
 import songs_functions as sf
 import Playlist_Repo as pl
 import Broadcast_history as bh
-import rating
+import Rating
 
 def main_menu():
     while True:
@@ -19,7 +19,7 @@ def main_menu():
 
             artist_name = input().strip()
             year = int(input().strip())
-            rating = int(input().strip())
+            rating = float(input().strip())
 
             lyrics_text = ""
             while True:
@@ -41,7 +41,7 @@ def main_menu():
         elif command == "finds":
             result = art.finds_artist(*args)
             if result is not None:
-                print(result.to_string())
+                result.to_string()
             else:
                 print("artist not exists")
 
@@ -54,7 +54,7 @@ def main_menu():
         elif command == "findms":
             music = sf.findms_song(*args)
             if music is not None:
-                print(music.to_string())
+                music.to_string()
             else :
                 print("music not found.")
 
@@ -74,18 +74,22 @@ def main_menu():
         elif command == "addp":
             pl.addp_playlist(*args)
 
-        elif command == "addms":
+        elif command == "addmp":
             pl.addmp_music(*args)
 
         elif command == "searchp":
             playlist = pl.searchp_playlist(*args)
             if playlist is not None:
-                print(playlist.to_string())
+                playlist.to_string()
+            else:
+                print("Playlist not found")
 
         elif command == "searchmp":
             music = pl.searchmp_music(*args)
             if music is not None:
-                print(music.to_string())
+                music.to_string()
+            else:
+                print("Playlist not found or music not found")
 
         elif command == "delmp":
             pl.delmp_music(*args)
@@ -100,10 +104,10 @@ def main_menu():
             bh.undo_playm()
 
         elif command == "get_max_rated":
-            rating.get_max_rated()
+            Rating.get_max_rated()
 
         elif command == "get_min_rated":
-            rating.get_min_rated()
+            Rating.get_min_rated()
 
         elif command in ("exit", "quit"):
             print("Bye!")
