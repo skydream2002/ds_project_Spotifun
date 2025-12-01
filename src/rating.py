@@ -13,7 +13,7 @@ def get_max_rated():
     if not node:
         print("No songs found")
         return
-    print(f"Max Rated → {node.song.name} | Rating = {node.rating}")
+    print(f"Max Rated → {node.song.get_name()} | Rating = {node.rating}")
 
 
 def get_min_rated():
@@ -21,4 +21,4 @@ def get_min_rated():
     if not node:
         print("No songs found")
         return
-    print(f"Min Rated → {node.song.name} | Rating = {node.rating}")
+    print(f"Min Rated → {node.song.get_name()} | Rating = {node.rating}")
