@@ -40,6 +40,10 @@ def dels_artist(id):
         print("artist not found")
         return
     
+    artist_obj = artists.dense[index]
+    artist_name = artist_obj.get_name().lower()
+    artists_map.delete(artist_name)
+    
     last_index = artists.size - 1
     last_artist = artists.dense[last_index]
 

@@ -24,7 +24,19 @@ def addms_song(name, artist_name, year, rating, content):
 
 
 def findms_song(music_name):
-    return all_songs_by_name.get(music_name)
+    key = music_name.lower()
+    song = all_songs_by_name.get(key)
+    if song is None:
+        return None
+
+    try:
+        artist_name = song.get_artist_name().lower()
+        if Artist_Repo.artists_map.get(artist_name) is None:
+            return None
+    except Exception:
+        return None
+
+    return song
 
 def delms(artist_id, music_id):
     artist_id = int(artist_id)
